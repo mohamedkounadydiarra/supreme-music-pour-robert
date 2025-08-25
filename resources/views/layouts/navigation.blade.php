@@ -16,25 +16,25 @@
                     <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
                         <i class="fas fa-home mr-1"></i> {{ __('Accueil') }}
                     </x-nav-link>
-                    
+
                     <x-nav-link :href="route('albums.index')" :active="request()->routeIs('albums.*')">
                         <i class="fas fa-compact-disc mr-1"></i> {{ __('Albums') }}
                     </x-nav-link>
-                    
+
                     <x-nav-link :href="route('songs.index')" :active="request()->routeIs('songs.*')">
                         <i class="fas fa-music mr-1"></i> {{ __('Chansons') }}
                     </x-nav-link>
-                    
+
                     <!-- Navigation pour utilisateurs connectés -->
                     @auth
                         <x-nav-link :href="route('library')" :active="request()->routeIs('library')">
                             <i class="fas fa-headphones mr-1"></i> {{ __('Ma Bibliothèque') }}
                         </x-nav-link>
-                        
+
                         <x-nav-link :href="route('playlists.index')" :active="request()->routeIs('playlists.*')">
                             <i class="fas fa-list-ul mr-1"></i> {{ __('Mes Playlists') }}
                         </x-nav-link>
-                        
+
                         <!-- Navigation pour administrateurs uniquement -->
                         @if(Auth::user()->is_admin)
                             <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')" class="text-purple-600 font-bold">
@@ -57,7 +57,7 @@
                         @endif
                     @endauth
                 </a>
-                
+
                 @auth
                     <!-- Menu déroulant pour utilisateur connecté -->
                     <x-dropdown align="right" width="48">
@@ -86,46 +86,46 @@
                             <x-dropdown-link :href="route('profile.edit')">
                                 <i class="fas fa-user-cog mr-2"></i> {{ __('Mon profil') }}
                             </x-dropdown-link>
-                            
+
                             <x-dropdown-link :href="route('orders.index')">
                                 <i class="fas fa-shopping-bag mr-2"></i> {{ __('Mes commandes') }}
                             </x-dropdown-link>
-                            
+
                             <!-- Liens d'administration uniquement pour les admins -->
                             @if(Auth::user()->is_admin)
                                 <div class="border-t border-gray-200 my-1"></div>
-                                
+
                                 <x-dropdown-link :href="route('admin.dashboard')">
                                     <i class="fas fa-tachometer-alt mr-2"></i> {{ __('Tableau de bord') }}
                                 </x-dropdown-link>
-                                
+
                                 <x-dropdown-link :href="route('admin.albums.index')">
                                     <i class="fas fa-compact-disc mr-2"></i> {{ __('Gérer albums') }}
                                 </x-dropdown-link>
-                                
+
                                 <x-dropdown-link :href="route('admin.songs.index')">
                                     <i class="fas fa-music mr-2"></i> {{ __('Gérer chansons') }}
                                 </x-dropdown-link>
-                                
+
                                 <x-dropdown-link :href="route('admin.users.index')">
                                     <i class="fas fa-users mr-2"></i> {{ __('Gérer utilisateurs') }}
                                 </x-dropdown-link>
-                                
+
                                 <x-dropdown-link :href="route('admin.orders.index')">
                                     <i class="fas fa-shopping-cart mr-2"></i> {{ __('Commandes') }}
                                 </x-dropdown-link>
-                                
+
                                 <x-dropdown-link :href="route('admin.stats')">
                                     <i class="fas fa-chart-bar mr-2"></i> {{ __('Statistiques') }}
                                 </x-dropdown-link>
-                                
+
                                 <x-dropdown-link :href="route('admin.settings')">
                                     <i class="fas fa-cogs mr-2"></i> {{ __('Paramètres') }}
                                 </x-dropdown-link>
                             @endif
 
                             <div class="border-t border-gray-200 my-1"></div>
-                            
+
                             <!-- Déconnexion -->
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
@@ -145,7 +145,7 @@
                         <a href="{{ route('login') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
                             <i class="fas fa-sign-in-alt mr-2"></i> {{ __('Se connecter') }}
                         </a>
-                        
+
                         <!-- Bouton d'inscription -->
                         <a href="{{ route('register') }}" class="inline-flex items-center px-4 py-2 bg-purple-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-purple-700 focus:bg-purple-700 active:bg-purple-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition ease-in-out duration-150">
                             <i class="fas fa-user-plus mr-2"></i> {{ __('S\'inscrire') }}
@@ -156,7 +156,9 @@
 
             <!-- Hamburger pour mobile -->
             <div class="-mr-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
+                <button @click="open = ! open" class="inline-flex items-center justify-center p-2
+                rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none
+                focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -173,15 +175,15 @@
             <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('home')">
                 <i class="fas fa-home mr-2"></i> {{ __('Accueil') }}
             </x-responsive-nav-link>
-            
+
             <x-responsive-nav-link :href="route('albums.index')" :active="request()->routeIs('albums.*')">
                 <i class="fas fa-compact-disc mr-2"></i> {{ __('Albums') }}
             </x-responsive-nav-link>
-            
+
             <x-responsive-nav-link :href="route('songs.index')" :active="request()->routeIs('songs.*')">
                 <i class="fas fa-music mr-2"></i> {{ __('Chansons') }}
             </x-responsive-nav-link>
-            
+
             <x-responsive-nav-link :href="route('cart.show')" :active="request()->routeIs('cart.*')">
                 <i class="fas fa-shopping-cart mr-2"></i> {{ __('Panier') }}
                 @auth
@@ -191,52 +193,52 @@
                     @endif
                 @endauth
             </x-responsive-nav-link>
-            
+
             <!-- Liens pour utilisateurs connectés (version mobile) -->
             @auth
                 <x-responsive-nav-link :href="route('library')" :active="request()->routeIs('library')">
                     <i class="fas fa-headphones mr-2"></i> {{ __('Ma Bibliothèque') }}
                 </x-responsive-nav-link>
-                
+
                 <x-responsive-nav-link :href="route('playlists.index')" :active="request()->routeIs('playlists.*')">
                     <i class="fas fa-list-ul mr-2"></i> {{ __('Mes Playlists') }}
                 </x-responsive-nav-link>
-                
+
                 <x-responsive-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*')">
                     <i class="fas fa-shopping-bag mr-2"></i> {{ __('Mes Commandes') }}
                 </x-responsive-nav-link>
             @endauth
-            
+
             <!-- Section admin (version mobile) -->
             @auth
                 @if(Auth::user()->is_admin)
                     <div class="border-t border-gray-200 my-2"></div>
                     <div class="px-4 py-2 text-xs text-gray-500 font-semibold">ADMINISTRATION</div>
-                    
+
                     <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
                         <i class="fas fa-tachometer-alt mr-2"></i> {{ __('Tableau de bord') }}
                     </x-responsive-nav-link>
-                    
+
                     <x-responsive-nav-link :href="route('admin.albums.index')" :active="request()->routeIs('admin.albums.*')">
                         <i class="fas fa-compact-disc mr-2"></i> {{ __('Gérer albums') }}
                     </x-responsive-nav-link>
-                    
+
                     <x-responsive-nav-link :href="route('admin.songs.index')" :active="request()->routeIs('admin.songs.*')">
                         <i class="fas fa-music mr-2"></i> {{ __('Gérer chansons') }}
                     </x-responsive-nav-link>
-                    
+
                     <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
                         <i class="fas fa-users mr-2"></i> {{ __('Gérer utilisateurs') }}
                     </x-responsive-nav-link>
-                    
+
                     <x-responsive-nav-link :href="route('admin.orders.index')" :active="request()->routeIs('admin.orders.*')">
                         <i class="fas fa-shopping-cart mr-2"></i> {{ __('Commandes') }}
                     </x-responsive-nav-link>
-                    
+
                     <x-responsive-nav-link :href="route('admin.stats')" :active="request()->routeIs('admin.stats')">
                         <i class="fas fa-chart-bar mr-2"></i> {{ __('Statistiques') }}
                     </x-responsive-nav-link>
-                    
+
                     <x-responsive-nav-link :href="route('admin.settings')" :active="request()->routeIs('admin.settings')">
                         <i class="fas fa-cogs mr-2"></i> {{ __('Paramètres') }}
                     </x-responsive-nav-link>
@@ -281,7 +283,7 @@
                     <x-responsive-nav-link :href="route('login')">
                         <i class="fas fa-sign-in-alt mr-2"></i> {{ __('Se connecter') }}
                     </x-responsive-nav-link>
-                    
+
                     <x-responsive-nav-link :href="route('register')">
                         <i class="fas fa-user-plus mr-2"></i> {{ __('S\'inscrire') }}
                     </x-responsive-nav-link>

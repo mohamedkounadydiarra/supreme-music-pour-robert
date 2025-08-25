@@ -23,7 +23,7 @@
                     <img src="https://placehold.co/600x600?text=Album" alt="{{ $album->title }}" class="img-fluid rounded shadow-lg album-cover-animation">
                 @endif
                 <div class="position-absolute top-0 end-0 p-3">
-                    <span class="badge bg-primary rounded-pill fs-5">{{ number_format($album->price, 2) }} €</span>
+                    <span class="badge bg-primary rounded-pill fs-5">{{ number_format($album->price, 2) }} F</span>
                 </div>
                 @if($album->year)
                     <div class="position-absolute bottom-0 start-0 p-3">
@@ -36,7 +36,7 @@
         <!-- Informations sur l'album -->
         <div class="col-lg-7">
             <h1 class="fw-bold mb-3">{{ $album->title }}</h1>
-            
+
             <div class="d-flex flex-wrap gap-2 mb-3">
                 @if($album->artist)
                     <span class="badge bg-secondary text-white"><i class="fas fa-user me-1"></i> {{ $album->artist }}</span>
@@ -50,12 +50,12 @@
                 <span class="badge bg-light text-dark"><i class="fas fa-compact-disc me-1"></i> {{ count($album->songs) }} titre(s)</span>
                 <span class="badge bg-light text-dark"><i class="fas fa-eye me-1"></i> {{ number_format($album->views_count ?? 0) }} vues</span>
             </div>
-            
+
             <div class="mb-4">
                 <h5 class="fw-bold">Description</h5>
                 <p class="lead">{{ $album->description ?? 'Aucune description disponible.' }}</p>
             </div>
-            
+
             <!-- Actions -->
             <div class="d-flex flex-wrap gap-2 mb-4">
                 @auth
@@ -78,7 +78,7 @@
                         <i class="fas fa-sign-in-alt me-2"></i> Connectez-vous pour acheter
                     </a>
                 @endauth
-                
+
                 <a href="{{ route('albums.index') }}" class="btn btn-outline-secondary">
                     <i class="fas fa-arrow-left me-2"></i> Retour aux albums
                 </a>
@@ -114,7 +114,7 @@
                                     <a href="{{ route('songs.show', $song) }}" class="btn btn-sm btn-outline-info">
                                         <i class="fas fa-info-circle"></i>
                                     </a>
-                                    
+
                                     @auth
                                         @if(Auth::user()->orders()->whereHas('orderItems', function($query) use ($album) {
                                             $query->where('item_id', $album->id)->where('item_type', 'album');
@@ -155,7 +155,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Recommandations -->
     <div class="mt-5">
         <h3 class="fw-bold mb-4">Vous pourriez aussi aimer</h3>
@@ -216,20 +216,20 @@
         transition: transform 0.3s ease-in-out;
         box-shadow: 0 8px 15px rgba(0,0,0,0.1) !important;
     }
-    
+
     .badge {
         transition: all 0.2s ease;
     }
-    
+
     .badge:hover {
         transform: scale(1.05);
     }
-    
+
     /* Animation des images */
     .album-cover-animation {
         transition: all 0.5s ease;
     }
-    
+
     .album-cover-animation:hover {
         transform: scale(1.02) rotate(1deg);
         box-shadow: 0 10px 20px rgba(0,0,0,0.2);

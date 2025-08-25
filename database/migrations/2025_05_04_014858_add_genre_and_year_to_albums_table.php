@@ -16,15 +16,15 @@ return new class extends Migration
             if (!Schema::hasColumn('albums', 'genre')) {
                 $table->string('genre')->nullable()->after('title');
             }
-            
+
             if (!Schema::hasColumn('albums', 'artist')) {
                 $table->string('artist')->nullable()->after('title');
             }
-            
+
             if (!Schema::hasColumn('albums', 'year')) {
                 $table->year('year')->nullable()->after('genre');
             }
-            
+
             if (!Schema::hasColumn('albums', 'views_count')) {
                 $table->integer('views_count')->default(0)->after('price');
             }
@@ -36,29 +36,20 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('albums', function (Blueprint $table) {
-            // Suppression conditionnelle des colonnes
-            $columns = [];
-            
-            if (Schema::hasColumn('albums', 'genre')) {
-                $columns[] = 'genre';
-            }
-            
-            if (Schema::hasColumn('albums', 'artist')) {
-                $columns[] = 'artist';
-            }
-            
-            if (Schema::hasColumn('albums', 'year')) {
-                $columns[] = 'year';
-            }
-            
-            if (Schema::hasColumn('albums', 'views_count')) {
-                $columns[] = 'views_count';
-            }
-            
-            if (!empty($columns)) {
-                $table->dropColumn($columns);
-            }
-        });
+       Schema::table('songs', function (Blueprint $table) {
+        $columns = [];
+
+        if (Schema::hasColumn('songs', 'genre')) {
+            $columns[] = 'genre';
+        }
+
+        if (Schema::hasColumn('songs', 'artist')) {
+            $columns[] = 'artist';
+        }
+
+        if (!empty($columns)) {
+            $table->dropColumn($columns);
+        }
+    });
     }
 };

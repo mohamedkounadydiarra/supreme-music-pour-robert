@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Storage;
 
 /**
  * Contrôleur responsable de la gestion des fonctionnalités d'administration
- * 
+ *
  * Ce contrôleur gère les tableaux de bord administratifs, les statistiques
  * et les paramètres généraux du site
  */
@@ -24,7 +24,7 @@ class AdminController extends Controller
      * Affiche le tableau de bord de l'admin avec les statistiques générales
      * Route: GET /admin/dashboard
      * Route Name: admin.dashboard
-     * 
+     *
      * @return \Illuminate\View\View
      */
     public function dashboard()
@@ -34,35 +34,35 @@ class AdminController extends Controller
         $totalSongs = Song::count(); // Nombre total de chansons
         $totalUsers = User::count(); // Nombre total d'utilisateurs
         $totalOrders = Order::count(); // Nombre total de commandes
-        
+
         // Chiffres d'affaires total
         $totalRevenue = Order::where('status', 'paid')->sum('total_price');
-        
+
         // Dernières commandes pour affichage rapide
         $latestOrders = Order::with(['user'])->latest()->take(5)->get();
-        
+
         // Derniers utilisateurs inscrits
         $latestUsers = User::latest()->take(5)->get();
-        
+
         // Albums les plus vendus
         $topAlbums = Album::withCount(['orderItems' => function ($query) {
             $query->whereHasMorph('item', [Album::class]);
         }])->orderBy('order_items_count', 'desc')->take(5)->get();
-        
+
         // Chansons les plus vendues
         $topSongs = Song::withCount(['orderItems' => function ($query) {
             $query->whereHasMorph('item', [Song::class]);
         }])->orderBy('order_items_count', 'desc')->take(5)->get();
-        
+
         return view('admin.dashboard', compact(
-            'totalAlbums', 
-            'totalSongs', 
-            'totalUsers', 
-            'totalOrders', 
-            'totalRevenue', 
-            'latestOrders', 
-            'latestUsers', 
-            'topAlbums', 
+            'totalAlbums',
+            'totalSongs',
+            'totalUsers',
+            'totalOrders',
+            'totalRevenue',
+            'latestOrders',
+            'latestUsers',
+            'topAlbums',
             'topSongs'
         ));
     }
@@ -71,7 +71,7 @@ class AdminController extends Controller
      * Affiche les statistiques générales du site
      * Route: GET /admin/stats
      * Route Name: admin.stats
-     * 
+     *
      * @deprecated Utilisez StatController::index() à la place
      * @return \Illuminate\Http\RedirectResponse
      */
@@ -84,7 +84,7 @@ class AdminController extends Controller
      * Affiche les statistiques de vente détaillées
      * Route: GET /admin/stats/sales
      * Route Name: admin.stats.sales
-     * 
+     *
      * @deprecated Utilisez StatController::index() à la place
      * @return \Illuminate\Http\RedirectResponse
      */
@@ -97,7 +97,7 @@ class AdminController extends Controller
      * Affiche les statistiques des utilisateurs
      * Route: GET /admin/stats/users
      * Route Name: admin.stats.users
-     * 
+     *
      * @deprecated Utilisez StatController::index() à la place
      * @return \Illuminate\Http\RedirectResponse
      */
@@ -110,7 +110,7 @@ class AdminController extends Controller
      * Affiche la page des paramètres du site
      * Route: GET /admin/settings
      * Route Name: admin.settings
-     * 
+     *
      * @deprecated Utilisez SettingController::index() à la place
      * @return \Illuminate\Http\RedirectResponse
      */
@@ -123,7 +123,7 @@ class AdminController extends Controller
      * Met à jour les paramètres du site
      * Route: PATCH /admin/settings
      * Route Name: admin.settings.update
-     * 
+     *
      * @deprecated Utilisez SettingController::update() à la place
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\RedirectResponse

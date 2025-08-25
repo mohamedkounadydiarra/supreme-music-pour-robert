@@ -6,7 +6,7 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h1 class="fw-bold mb-1">Catalogue musical</h1>
-            <p class="text-muted">Explorez notre sélection de titres et d'albums</p>
+            <p class="text-muted">Explorez la sélection complète</p>
         </div>
         <div>
             @auth
@@ -112,7 +112,7 @@
                         </a>
                         <div class="position-absolute top-0 end-0 p-2">
                             <span class="badge bg-primary bg-gradient rounded-pill p-2 shadow-sm">
-                                {{ number_format($album->price, 2) }} €
+                                {{ number_format($album->price, 2) }} F
                             </span>
                         </div>
                     </div>
@@ -192,35 +192,35 @@
         position: relative;
         top: 0;
     }
-    
+
     .shadow-hover:hover {
         transform: translateY(-5px);
         box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
     }
-    
+
     .album-cover-container {
         height: 200px;
         overflow: hidden;
     }
-    
+
     .album-cover {
         height: 100%;
         width: 100%;
         object-fit: cover;
         transition: transform 0.5s ease;
     }
-    
+
     .placeholder-cover {
         height: 200px;
         width: 100%;
         background-color: #f8f9fa;
     }
-    
+
     .cover-link {
         display: block;
         position: relative;
     }
-    
+
     .cover-overlay {
         position: absolute;
         top: 0;
@@ -234,28 +234,28 @@
         opacity: 0;
         transition: opacity 0.3s ease;
     }
-    
+
     .cover-link:hover .album-cover {
         transform: scale(1.05);
     }
-    
+
     .cover-link:hover .cover-overlay {
         opacity: 1;
     }
-    
+
     .album-title {
         color: var(--primary-color);
         transition: color 0.2s ease;
     }
-    
+
     .album-title:hover {
         color: var(--primary-dark);
     }
-    
+
     .select-wrapper {
         position: relative;
     }
-    
+
     .select-wrapper::after {
         content: '\f078';
         font-family: 'Font Awesome 5 Free';
@@ -267,13 +267,13 @@
         color: var(--primary-color);
         pointer-events: none;
     }
-    
+
     /* Animation des badges */
     .badge.bg-primary,
     .badge.bg-secondary {
         transition: all 0.2s ease;
     }
-    
+
     .badge.bg-primary:hover,
     .badge.bg-secondary:hover {
         transform: translateY(-2px);

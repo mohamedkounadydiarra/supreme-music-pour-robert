@@ -10,7 +10,7 @@
         <h5 class="card-title">{{ $album->title }}</h5>
         <p class="card-text text-muted">{{ $album->artist }}</p>
         <div class="d-flex justify-content-between align-items-center">
-            <span class="badge bg-primary">{{ number_format($album->price, 2) }} €</span>
+            <span class="badge bg-primary">{{ number_format($album->price, 2) }} F</span>
             <small class="text-muted">{{ $album->songs->count() }} chansons</small>
         </div>
     </div>

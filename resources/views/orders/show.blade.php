@@ -25,7 +25,7 @@
                 <div class="card-header bg-light d-flex justify-content-between align-items-center">
                     <h2 class="h4 mb-0">Détails de la commande</h2>
                     <span class="badge {{ $order->status == 'paid' ? 'bg-success' : ($order->status == 'pending' ? 'bg-warning text-dark' : 'bg-danger') }}">
-                        {{ $order->status == 'paid' ? 'Payée' : ($order->status == 'pending' ? 'En attente de paiement' : 'Paiement échoué') }}
+                        {{ $order->status == 'processing' ? 'Traitement' : $order->status == 'paid' ? 'Payée' : ($order->status == 'pending' ? 'En attente de paiement' : 'Paiement échoué') }}
                     </span>
                 </div>
                 <div class="card-body">

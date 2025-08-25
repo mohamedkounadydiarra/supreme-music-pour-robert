@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 /**
  * Contrôleur responsable de la gestion administrative des chansons
- * 
+ *
  * Gère la création, l'édition, la suppression et l'affichage des chansons
  * dans l'interface d'administration
  */
@@ -80,9 +80,9 @@ class SongController extends Controller
             'year' => $validated['year'],
             'description' => $validated['description'],
         ]);
-        
+
         $song->save();
-        
+
         // Gestion du fichier audio avec notre nouvelle approche
         if ($request->hasFile('audio_file')) {
             $song->setAudioFile($request->file('audio_file'));
@@ -177,10 +177,10 @@ class SongController extends Controller
         if ($song->hasAudioFile()) {
             Storage::disk('public')->deleteDirectory('audio/' . $song->id);
         }
-        
+
         // Supprime la chanson
         $song->delete();
-        
+
         return redirect()->route('admin.songs.index')
             ->with('admin_success', 'La chanson a été supprimée avec succès.');
     }

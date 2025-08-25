@@ -58,7 +58,7 @@ class UserController extends Controller
         // Récupérer les commandes et playlists de l'utilisateur
         $orders = $user->orders()->latest()->take(5)->get();
         $playlists = $user->playlists()->withCount('songs')->take(5)->get();
-        
+
         return view('admin.users.show', compact('user', 'orders', 'playlists'));
     }
 

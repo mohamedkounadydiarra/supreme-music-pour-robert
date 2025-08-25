@@ -99,7 +99,8 @@
                 </div>
                 <div class="card-body">
                     <div class="text-center mb-4">
-                        <img src="{{ asset('images/orange-money-logo.png') }}" alt="Orange Money" class="img-fluid" style="max-height: 80px;" onerror="this.src='https://placehold.co/200x80?text=Orange+Money'">
+                        <img src="{{ asset('images/orange-money-logo.png') }}" alt="Orange Money"
+                        class="img-fluid" style="max-height: 80px;" onerror="this.src='https://placehold.co/200x80?text=Orange+Money'">
                     </div>
 
                     <div class="alert alert-info mb-4">
@@ -125,7 +126,7 @@
                             <label for="phone_number" class="form-label">Numéro de téléphone Orange Money</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-phone"></i></span>
-                                <input type="text" class="form-control @error('phone_number') is-invalid @enderror" id="phone_number" name="phone_number" placeholder="Ex: 07XXXXXXXX" value="{{ old('phone_number') }}" required>
+                                <input type="text" class="form-control @error('phone_number') is-invalid @enderror" id="phone_number" name="phone_number" placeholder="Ex: 00 00 00" value="{{ old('phone_number') }}" required>
                                 @error('phone_number')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror

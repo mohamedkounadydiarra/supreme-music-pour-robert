@@ -13,7 +13,7 @@
         <div class="card-body">
             <form action="{{ route('admin.songs.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
-                
+
                 <div class="row">
                     <div class="col-md-6">
                         <!-- Titre -->
@@ -24,7 +24,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        
+
                         <!-- Album -->
                         <div class="mb-3">
                             <label for="album_id" class="form-label">Album</label>
@@ -38,7 +38,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        
+
                         <!-- Artiste (si différent de l'album) -->
                         <div class="mb-3">
                             <label for="artist" class="form-label">Artiste (si différent de l'album)</label>
@@ -47,27 +47,27 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        
+
                         <!-- Prix -->
                         <div class="mb-3">
-                            <label for="price" class="form-label">Prix (€) <span class="text-danger">*</span></label>
+                            <label for="price" class="form-label">Prix (Fcfa) <span class="text-danger">*</span></label>
                             <input type="number" step="0.01" min="0" class="form-control @error('price') is-invalid @enderror" id="price" name="price" value="{{ old('price', '0.99') }}" required>
                             @error('price')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
                     </div>
-                    
+
                     <div class="col-md-6">
                         <!-- Durée -->
                         <div class="mb-3">
-                            <label for="duration" class="form-label">Durée (mm:ss)</label>
+                            <label for="duration" class="form-label">Durée (min:sec)</label>
                             <input type="text" class="form-control @error('duration') is-invalid @enderror" id="duration" name="duration" value="{{ old('duration') }}" placeholder="03:45">
                             @error('duration')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        
+
                         <!-- Année -->
                         <div class="mb-3">
                             <label for="year" class="form-label">Année de sortie</label>
@@ -76,7 +76,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        
+
                         <!-- Fichier audio -->
                         <div class="mb-3">
                             <label for="audio_file" class="form-label">Fichier audio <span class="text-danger">*</span></label>
@@ -86,7 +86,7 @@
                             @enderror
                             <div class="form-text">Formats acceptés: MP3, WAV, OGG (max 15MB)</div>
                         </div>
-                        
+
                         <!-- Description -->
                         <div class="mb-3">
                             <label for="description" class="form-label">Description</label>
@@ -97,7 +97,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="mt-3">
                     <button type="submit" class="btn btn-primary">
                         <i class="fas fa-save me-1"></i> Enregistrer

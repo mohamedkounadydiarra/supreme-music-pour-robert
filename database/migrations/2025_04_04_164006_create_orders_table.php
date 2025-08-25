@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->enum('status',['pending','paid','failed'])->default('pending');
+            $table->enum('status',['pending','processing','paid','failed'])->default('pending');
             $table->decimal('total_price');
             $table->string('payment_method')->nullable();
             $table->unsignedBigInteger('user_id');

@@ -20,7 +20,7 @@
 
 <!-- Section Albums en vedette -->
 <div class="container my-5">
-  <h2 class="fw-bold mb-4">Albums en vedette <i class="fas fa-star text-warning"></i></h2>
+  <h2 class="fw-bold mb-4">Publications en vedette <i class="fas fa-star text-warning"></i></h2>
   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
     @forelse($featuredAlbums as $album)
       <div class="col">
@@ -32,24 +32,24 @@
               <img src="https://placehold.co/300x300?text=Album" class="card-img-top" alt="{{ $album->title }}">
             @endif
             <div class="position-absolute top-0 end-0 p-2">
-              <span class="badge bg-primary rounded-pill">{{ number_format($album->price, 2) }} €</span>
+              <span class="badge bg-primary rounded-pill">{{ number_format($album->price, 2) }} F</span>
             </div>
           </div>
           <div class="card-body">
             <h5 class="card-title">{{ $album->title }}</h5>
             <p class="card-text text-muted">{{ $album->artist }}</p>
-            <a href="{{ route('albums.show', $album) }}" class="btn btn-sm btn-outline-primary">Voir l'album</a>
+            <a href="{{ route('albums.show', $album) }}" class="btn btn-sm btn-outline-primary">Voir le contenu</a>
           </div>
         </div>
       </div>
     @empty
       <div class="col-12">
-        <div class="alert alert-info">Aucun album en vedette pour le moment.</div>
+        <div class="alert alert-info">Aucune publication en vedette pour le moment.</div>
       </div>
     @endforelse
   </div>
   <div class="text-end mt-3">
-    <a href="{{ route('albums.index') }}" class="btn btn-link">Voir tous les albums <i class="fas fa-arrow-right"></i></a>
+    <a href="{{ route('albums.index') }}" class="btn btn-link">Voir toutes les publications <i class="fas fa-arrow-right"></i></a>
   </div>
 </div>
 
@@ -57,14 +57,14 @@
 <div class="container my-5">
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-      <h2 class="fw-bold mb-1">Dernières chansons</h2>
+      <h2 class="fw-bold mb-1">Dernières fichier audio</h2>
       <p class="text-muted">Les titres les plus récents ajoutés à notre catalogue</p>
     </div>
     <a href="{{ route('catalog') }}" class="btn btn-outline-primary rounded-pill">
       <i class="fas fa-music me-2"></i> Voir toutes les chansons
     </a>
   </div>
-  
+
   <div class="card shadow-sm border-0 rounded-lg overflow-hidden mb-4">
     <div class="card-body p-0">
       @forelse($latestSongs as $index => $song)
@@ -74,8 +74,8 @@
             <div class="me-3 text-muted fw-bold">{{ $index + 1 }}</div>
             <div class="song-cover-wrapper">
               @if($song->album && $song->album->hasCoverImage())
-                <img src="{{ $song->album->getCoverImageUrl() }}" 
-                     alt="{{ $song->title }}" 
+                <img src="{{ $song->album->getCoverImageUrl() }}"
+                     alt="{{ $song->title }}"
                      class="rounded song-cover shadow-sm">
               @else
                 <div class="bg-light rounded song-cover shadow-sm d-flex align-items-center justify-content-center">
@@ -84,13 +84,13 @@
               @endif
             </div>
           </div>
-          
+
           <!-- Informations chanson -->
           <div class="d-flex flex-column" style="width: 40%">
             <h6 class="mb-0 text-truncate fw-bold">{{ $song->title }}</h6>
             <span class="text-muted small">{{ $song->artist }}</span>
           </div>
-          
+
           <!-- Nom de l'album -->
           <div style="width: 20%">
             @if($song->album)
@@ -101,14 +101,14 @@
               <span class="text-muted">Single</span>
             @endif
           </div>
-          
+
           <!-- Prix -->
           <div style="width: 10%">
             <span class="badge bg-primary bg-gradient rounded-pill p-2 shadow-sm">
-              {{ number_format($song->price, 2) }} €
+              {{ number_format($song->price, 2) }} fcfa
             </span>
           </div>
-          
+
           <!-- Actions -->
           <div class="text-end" style="width: 15%">
             <div class="btn-group">
@@ -143,7 +143,7 @@
           <div class="mb-3">
             <i class="fas fa-music fa-3x text-muted"></i>
           </div>
-          <h5>Aucune chanson disponible pour le moment</h5>
+          <h5>Aucune publication disponible pour le moment</h5>
           <p class="text-muted">Notre catalogue sera bientôt enrichi de nouveaux titres.</p>
         </div>
       @endforelse
@@ -155,7 +155,7 @@
 @auth
   <div class="container my-5">
     <h2 class="fw-bold mb-4">Vos playlists <i class="fas fa-headphones text-success"></i></h2>
-    
+
     @if(count($userPlaylists) > 0)
       <div class="row row-cols-1 row-cols-md-3 g-4">
         @foreach($userPlaylists as $playlist)
@@ -171,7 +171,7 @@
         @endforeach
       </div>
       <div class="text-end mt-3">
-        <a href="{{ route('playlists.index') }}" class="btn btn-link">Voir toutes vos playlists <i class="fas fa-arrow-right"></i></a>
+        <a href="{{ route('playlists.index') }}" class="btn btn-link">Voir toutes mes playlists <i class="fas fa-arrow-right"></i></a>
       </div>
     @else
       <div class="alert alert-info">
@@ -191,36 +191,36 @@
     transition: transform 0.3s ease-in-out;
     box-shadow: 0 8px 15px rgba(0,0,0,0.1) !important;
   }
-  
+
   /* Styles pour la liste des dernières chansons */
   .song-cover-wrapper {
     position: relative;
     overflow: hidden;
   }
-  
+
   .song-cover {
     width: 45px;
     height: 45px;
     object-fit: cover;
     transition: transform 0.3s ease;
   }
-  
+
   .hover-bg {
     transition: background-color 0.2s ease;
   }
-  
+
   .hover-bg:hover {
     background-color: #f8f9fa !important;
   }
-  
+
   .song-row {
     transition: all 0.2s ease;
   }
-  
+
   .song-row:hover .song-cover {
     transform: scale(1.1);
   }
-  
+
   /* Boutons avec coins arrondis spéciaux */
   .rounded-pill-left {
     border-top-left-radius: 50rem !important;
@@ -228,14 +228,14 @@
     border-top-right-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
   }
-  
+
   .rounded-pill-right {
     border-top-right-radius: 50rem !important;
     border-bottom-right-radius: 50rem !important;
     border-top-left-radius: 0 !important;
     border-bottom-left-radius: 0 !important;
   }
-  
+
   /* Liens d'album */
   .album-link {
     color: var(--primary-color);
@@ -246,7 +246,7 @@
     white-space: nowrap;
     transition: color 0.2s ease;
   }
-  
+
   .album-link:hover {
     color: var(--primary-dark);
     text-decoration: underline !important;

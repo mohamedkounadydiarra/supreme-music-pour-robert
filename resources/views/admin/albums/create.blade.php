@@ -24,7 +24,7 @@
                 <label for="price" class="form-label"><i class="fas fa-tag me-1"></i> Prix</label>
                 <div class="input-group">
                     <input type="number" name="price" class="form-control" step="0.01" min="0" required>
-                    <span class="input-group-text">€</span>
+                    <span class="input-group-text">F</span>
                 </div>
             </div>
 

@@ -32,7 +32,7 @@
               <img src="https://placehold.co/300x300?text=Album" class="card-img-top" alt="{{ $album->title }}">
             @endif
             <div class="position-absolute top-0 end-0 p-2">
-              <span class="badge bg-primary rounded-pill">{{ number_format($album->price, 2) }} €</span>
+              <span class="badge bg-primary rounded-pill">{{ number_format($album->price, 2) }} F</span>
             </div>
           </div>
           <div class="card-body">
@@ -88,7 +88,7 @@
               </div>
             </td>
             <td>{{ $song->album ? $song->album->title : 'Single' }}</td>
-            <td>{{ number_format($song->price, 2) }} €</td>
+            <td>{{ number_format($song->price, 2) }} F</td>
             <td>
               <a href="{{ route('songs.show', $song) }}" class="btn btn-sm btn-outline-info">Détails</a>
               @auth
@@ -120,7 +120,7 @@
 @auth
   <div class="container my-5">
     <h2 class="fw-bold mb-4">Vos playlists <i class="fas fa-headphones text-success"></i></h2>
-    
+
     @if(count($userPlaylists) > 0)
       <div class="row row-cols-1 row-cols-md-3 g-4">
         @foreach($userPlaylists as $playlist)

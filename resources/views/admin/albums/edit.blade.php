@@ -25,7 +25,7 @@
                 <label for="price" class="form-label"><i class="fas fa-tag me-1"></i> Prix</label>
                 <div class="input-group">
                     <input type="number" name="price" class="form-control" step="0.01" min="0" value="{{ $album->price }}" required>
-                    <span class="input-group-text">€</span>
+                    <span class="input-group-text">F</span>
                 </div>
             </div>
 
@@ -38,7 +38,7 @@
                 <label for="cover" class="form-label"><i class="fas fa-image me-1"></i> Image de couverture</label>
                 <input type="file" name="cover" class="form-control" accept="image/*">
                 <small class="text-muted">Laissez vide pour conserver l'image actuelle</small>
-                
+
                 @if($album->cover)
                 <div class="mt-3">
                     <p class="mb-1">Image actuelle:</p>

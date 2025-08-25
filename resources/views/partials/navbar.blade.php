@@ -5,33 +5,33 @@
     <a class="navbar-brand" href="/">
       <i class="fas fa-headphones-alt me-2"></i> Supreme Musique
     </a>
-    
+
     <!-- Bouton hamburger pour mobile -->
     <button class="navbar-toggler" type="button" data-mdb-toggle="collapse" data-mdb-target="#navbarNav">
       <i class="fas fa-bars"></i>
     </button>
-    
+
     <!-- Navigation principale -->
     <div class="collapse navbar-collapse" id="navbarNav">
       <!-- Liens publics (gauche) -->
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
           <a class="nav-link" href="{{ route('home') }}">
-            <i class="fas fa-home me-1"></i> Accueil
+            <i class="fas fa-home me-1"></i>Accueil
           </a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="{{ route('albums.index') }}">
-            <i class="fas fa-compact-disc me-1"></i> Albums
+            <i class="fas fa-compact-disc me-1"></i>Albums
           </a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="{{ route('songs.index') }}">
-            <i class="fas fa-music me-1"></i> Titres
+            <i class="fas fa-music me-1"></i>Songs
           </a>
         </li>
       </ul>
-      
+
       <!-- Liens utilisateurs (droite) -->
       <ul class="navbar-nav mb-2 mb-lg-0">
         @auth
@@ -44,18 +44,18 @@
               </span>
             </a>
           </li>
-          
+
           <!-- Mes commandes -->
           <li class="nav-item me-2">
             <a class="nav-link" href="{{ route('orders.index') }}" data-mdb-toggle="tooltip" title="Vos commandes">
               <i class="fas fa-receipt fa-lg"></i>
             </a>
           </li>
-          
+
           <!-- Menu Ma musique -->
           <li class="nav-item dropdown me-2">
             <a class="nav-link dropdown-toggle" href="#" id="libraryDropdown" role="button" data-mdb-toggle="dropdown" aria-expanded="false">
-              <i class="fas fa-headphones fa-lg me-1"></i> Ma musique
+              <i class="fas fa-headphones fa-lg me-1"></i>Mes Songs
             </a>
             <ul class="dropdown-menu dropdown-menu-end shadow-5" aria-labelledby="libraryDropdown">
               <li>
@@ -70,7 +70,7 @@
               </li>
             </ul>
           </li>
-          
+
           <!-- Section admin - Accès direct au dashboard -->
           @if(auth()->user()->is_admin)
             <li class="nav-item me-2">
@@ -79,7 +79,7 @@
               </a>
             </li>
             <li class="nav-item dropdown me-2">
-              <a class="nav-link dropdown-toggle admin-menu" href="#" id="adminDropdown" role="button" data-mdb-toggle="dropdown" aria-expanded="false">
+              <a class="nav-link dropdown-toggle admin-menu" href="#" id="adminDropdown" role="button" style="height: 35px;" data-mdb-toggle="dropdown" aria-expanded="false">
                 <i class="fas fa-user-shield me-1"></i> Admin
               </a>
               <ul class="dropdown-menu dropdown-menu-end shadow-5" aria-labelledby="adminDropdown">
@@ -111,12 +111,12 @@
                 </li>
                 <li>
                   <a class="dropdown-item" href="{{ route('admin.users.index') }}">
-                    <i class="fas fa-users me-2 text-primary-custom"></i> Utilisateurs
+                    <i class="fas fa-users me-2 text-primary-custom"></i> Nos Utilisateurs
                   </a>
                 </li>
                 <li>
                   <a class="dropdown-item" href="{{ route('admin.orders.index') }}">
-                    <i class="fas fa-clipboard-list me-2 text-primary-custom"></i> Commandes
+                    <i class="fas fa-clipboard-list me-2 text-primary-custom"></i> Nos Commandes
                   </a>
                 </li>
                 <li><hr class="dropdown-divider"></li>
@@ -128,7 +128,7 @@
               </ul>
             </li>
           @endif
-          
+
           <!-- Profil utilisateur -->
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-mdb-toggle="dropdown" aria-expanded="false">

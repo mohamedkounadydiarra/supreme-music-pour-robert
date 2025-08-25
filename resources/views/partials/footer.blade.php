@@ -102,7 +102,7 @@
                 </p>
                 <p class="mb-4">
                     <i class="fas fa-phone me-3 opacity-70"></i>
-                    + 33 1 23 45 67 89
+                    +223 92 85 99 00
                 </p>
                 <!-- Newsletter -->
                 <h6 class="mb-3">Abonnez-vous à notre newsletter</h6>
@@ -132,7 +132,7 @@
                     <i class="fab fa-youtube"></i>
                 </a>
             </div>
-            
+
             <!-- Copyright -->
             <div class="text-white">
                 &copy; {{ date('Y') }} Supreme Musique - Tous droits réservés

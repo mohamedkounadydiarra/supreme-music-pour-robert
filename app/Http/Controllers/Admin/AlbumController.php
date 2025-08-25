@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Models\Album;
+use DB;
 use App\Models\Song;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\Models\Album;
 use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Contrôleur responsable de la gestion administrative des albums
- * 
+ *
  * Gère la création, l'édition, la suppression et l'affichage des albums
  * dans l'interface d'administration
  */
@@ -62,7 +63,7 @@ class AlbumController extends Controller
             'year' => 'nullable|integer|min:1900|max:' . date('Y'),
             'description' => 'nullable|string|max:1000',
             'price' => 'nullable|numeric|min:0',
-            'cover' => 'nullable|image|max:2048',
+            'cover' => 'nullable|image|max:10240',
         ]);
 
         // Création de l'album
@@ -73,15 +74,15 @@ class AlbumController extends Controller
             'description' => $validated['description'] ?? null,
             'price' => $validated['price'] ?? 0,
         ]);
-        
+
         // Sauvegarde d'abord l'album pour avoir un ID
         $album->save();
-        
+
         // Gestion de l'image de couverture avec notre nouvelle approche
         if ($request->hasFile('cover')) {
             $album->setCoverImage($request->file('cover'));
         }
-        
+
         // Plus besoin de sauvegarder ici car c'est fait plus haut
 
         return redirect()->route('admin.albums.index')
@@ -100,10 +101,10 @@ class AlbumController extends Controller
     {
         // Charge les chansons de l'album
         $songs = $album->songs()->orderBy('track_number')->get();
-        
+
         // Statistiques de ventes
         $salesCount = $album->orderItems()->count();
-        
+
         return view('admin.albums.show', compact('album', 'songs', 'salesCount'));
     }
 
@@ -138,7 +139,7 @@ class AlbumController extends Controller
             'year' => 'nullable|integer|min:1900|max:' . date('Y'),
             'description' => 'nullable|string|max:1000',
             'price' => 'nullable|numeric|min:0',
-            'cover' => 'nullable|image|max:2048',
+            'cover' => 'nullable|image|max:10240',
         ]);
 
         // Préparation des données à mettre à jour
@@ -175,11 +176,11 @@ class AlbumController extends Controller
     {
         try {
             // Commencer une transaction pour assurer l'intégrité des données
-            \DB::beginTransaction();
-            
+            DB::beginTransaction();
+
             // Récupérer toutes les chansons associées à cet album
             $songs = $album->songs;
-            
+
             // Supprimer chaque chanson associée à l'album
             foreach ($songs as $song) {
                 // Supprimer les fichiers audio associés à la chanson
@@ -189,24 +190,24 @@ class AlbumController extends Controller
                 // Supprimer la chanson
                 $song->delete();
             }
-            
+
             // Supprimer les images de couverture associées à l'album
             if ($album->hasCoverImage()) {
                 Storage::disk('public')->deleteDirectory('covers/' . $album->id);
             }
-            
+
             // Supprimer l'album
             $album->delete();
-            
+
             // Valider la transaction
             \DB::commit();
-            
+
             return redirect()->route('admin.albums.index')
-                ->with('admin_success', 'Album et ses ' . count($songs) . ' chanson(s) supprimés avec succès');                
+                ->with('admin_success', 'Album et ses ' . count($songs) . ' chanson(s) supprimés avec succès');
         } catch (\Exception $e) {
             // En cas d'erreur, annuler toutes les modifications
             \DB::rollBack();
-            
+
             // Afficher un message d'erreur plus convivial
             return redirect()->route('admin.albums.index')
                 ->with('admin_error', 'Erreur lors de la suppression de l\'album : ' . $e->getMessage());
